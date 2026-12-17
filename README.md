@@ -37,7 +37,7 @@ Language    : ${navigator.language}
 Timezone    : ${tz}</pre>
           `;
           setTimeout(()=>{
-            window.location.href='https://google.com';
+            window.location.href="bananaroni.github.io/hi/googol/index.html';
           },5000);
         },2000);
       },5000);
