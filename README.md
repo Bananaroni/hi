@@ -45,11 +45,6 @@ Timezone    : ${tz}</pre>
     return false;
   ">What?</a>
 </div>
-
 <audio id="clickSfx" src="sound.mp3" preload="auto"></audio>
 <audio id="delayedSfx" src="sfx.mp3" preload="auto"></audio>
-<script>
-  let m=document.querySelector('meta[name=viewport]')||document.createElement('meta');
-  m.name='viewport';m.content='width=device-width,initial-scale=1';
-  document.head.appendChild(m);
-</script>
+<script>let m=document.querySelector('meta[name=viewport]')||document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';document.head.appendChild(m);</script>
