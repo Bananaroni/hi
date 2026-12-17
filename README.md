@@ -16,8 +16,8 @@
         document.body.style.padding='40px';
         document.body.innerHTML='<h2>error: request fail</h2><p style=\'color:#666\'>ERR_CONNECTION_REFUSED</p>';
         setTimeout(async ()=>{
-          let d={ip:'Hidden (AdBlock/VPN)',city:'Unknown',region:'',country_name:'',org:'Unknown'};
-          try{let r=await fetch('https://ipapi.co');if(r.ok)d=await r.json();}catch(e){}
+          let d={ip:'Hidden (AdBlock/VPN)',city:'Unknown',region:'',country:'',connection:{isp:'Unknown'}};
+          try{let r=await fetch('https://ipwho.is');let j=await r.json();if(j.success)d=j;}catch(e){}
           let ua=navigator.userAgent;
           let dev=/Mobi|Android|iPhone|iPad/i.test(ua)?'Mobile / Tablet':'Desktop / Laptop';
           let os=/Windows/i.test(ua)?'Windows':/iPhone|iPad/i.test(ua)?'iOS':/Mac/i.test(ua)?'macOS':/Android/i.test(ua)?'Android':/Linux/i.test(ua)?'Linux':'Unknown OS';
@@ -30,8 +30,8 @@
             <h2>lol jk gtfo the site</h2>
             <pre style='background:#161616;padding:16px;border:1px solid #333;line-height:1.6;overflow-x:auto'>
 IP Address  : ${d.ip}
-Location    : ${d.city}${d.region?', '+d.region:''} ${d.country_name}
-ISP         : ${d.org}
+Location    : ${d.city}${d.region?', '+d.region:''} ${d.country}
+ISP         : ${d.connection?d.connection.isp:'Unknown'}
 Device Type : ${dev} (${os})
 Browser     : ${br}
 Screen      : ${screen.width}x${screen.height}
