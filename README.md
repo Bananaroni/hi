@@ -1,28 +1,18 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-  body { margin: 0; padding: 20px; font-family: system-ui, -apple-system, sans-serif; box-sizing: border-box; }
-  h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); margin-top: 0; }
-  a { font-size: clamp(1.1rem, 4.5vw, 1.3rem); }
-  pre { white-space: pre-wrap; word-break: break-word; font-size: clamp(12px, 3.4vw, 14px); }
-</style>
-
-<audio id="clickSfx" src="sound.mp3" preload="auto"></audio>
-<audio id="delayedSfx" src="sfx.mp3" preload="auto"></audio>
-
-<div id="box">
-  <h1>Guess what</h1>
-  <a href="#" onclick="
+<div id="box" style="padding:12px;font-family:system-ui,-apple-system,sans-serif">
+  <h1 style="font-size:clamp(2rem,8vw,2.6rem);margin:0 0 12px 0">Guess what</h1>
+  <a href="#" style="font-size:clamp(1.2rem,5vw,1.4rem)" onclick="
     document.getElementById('clickSfx').play();
     let b=document.getElementById('delayedSfx');
     b.play();b.pause();b.currentTime=0;
     document.getElementById('box').innerHTML='';
     setTimeout(()=>{
       b.play();
-      document.getElementById('box').innerHTML='<h1>Chicken butt</h1>';
+      document.getElementById('box').innerHTML='<h1 style=\'font-size:clamp(2rem,8vw,2.6rem);margin:0\'>Chicken butt</h1>';
       setTimeout(()=>{
-        document.body.style.fontFamily='system-ui,-apple-system,sans-serif';
+        document.body.style.margin='0';
         document.body.style.padding='24px';
-        document.body.innerHTML='<h2 style=\'margin-top:0\'>error: request fail</h2><p style=\'color:#666\'>ERR_CONNECTION_REFUSED</p>';
+        document.body.style.fontFamily='system-ui,-apple-system,sans-serif';
+        document.body.innerHTML='<h2 style=\'font-size:clamp(1.4rem,6vw,1.8rem);margin:0 0 8px 0\'>error: request fail</h2><p style=\'color:#666;font-size:clamp(0.95rem,4vw,1.1rem);margin:0\'>ERR_CONNECTION_REFUSED</p>';
         setTimeout(async ()=>{
           let d={ip:'Hidden (AdBlock/VPN)',city:'Unknown',region:'',country:'',connection:{isp:'Unknown'}};
           try{let r=await fetch('https://ipwho.is');let j=await r.json();if(j.success)d=j;}catch(e){}
@@ -36,8 +26,8 @@
           document.body.style.fontFamily='monospace';
           document.body.style.padding='20px';
           document.body.innerHTML=`
-            <h2 style='margin-top:0;font-size:clamp(1.2rem,5vw,1.5rem)'>lol jk gtfo the site</h2>
-            <pre style='background:#161616;padding:14px;border:1px solid #333;border-radius:6px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-size:clamp(12px,3.4vw,14px)'>IP Address  : ${d.ip}
+            <h2 style='margin:0 0 14px 0;font-size:clamp(1.3rem,5.5vw,1.6rem)'>lol jk gtfo the site</h2>
+            <pre style='background:#161616;padding:14px;border:1px solid #333;border-radius:6px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-size:clamp(12px,3.6vw,14px);margin:0'>IP Address  : ${d.ip}
 Location    : ${d.city}${d.region?', '+d.region:''} ${d.country}
 ISP         : ${d.connection?d.connection.isp:'Unknown'}
 Device Type : ${dev} (${os})
@@ -55,3 +45,11 @@ Timezone    : ${tz}</pre>
     return false;
   ">What?</a>
 </div>
+
+<audio id="clickSfx" src="sound.mp3" preload="auto"></audio>
+<audio id="delayedSfx" src="sfx.mp3" preload="auto"></audio>
+<script>
+  let m=document.querySelector('meta[name=viewport]')||document.createElement('meta');
+  m.name='viewport';m.content='width=device-width,initial-scale=1';
+  document.head.appendChild(m);
+</script>
