@@ -4,7 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Googol</title>
+    <link href="https://googleapis.com" rel="stylesheet" />
     <style>
+      @font-face {
+        font-family: 'Product Sans';
+        font-style: normal;
+        font-weight: 500;
+        src: local('Product Sans'), local('ProductSans-Medium'), url(https://gstatic.com) format('woff2');
+      }
+
       * {
         box-sizing: border-box;
       }
@@ -76,11 +84,12 @@
       }
 
       #main-logo {
-        font-size: clamp(44px, 12vw, 76px);
-        font-weight: normal;
+        font-family: 'Product Sans', 'Poppins', Arial, sans-serif;
+        font-size: clamp(38px, 10vw, 84px);
+        font-weight: 500;
         letter-spacing: -2px;
         margin: 0 0 25px 0;
-        word-break: break-word;
+        line-height: 1.1;
       }
 
       #fake-input {
@@ -167,7 +176,6 @@
         id="fake-input" 
         type="text" 
         readonly
-        onfocus="prankAgain()" 
         onclick="prankAgain()"
       />
 
@@ -194,13 +202,20 @@
         alreadyPranked = true;
 
         const logo = document.getElementById('main-logo');
-        logo.style.color = '#EA4335';
-        logo.style.fontWeight = 'bold';
+        const colors = ['#4285F4', '#EA4335', '#FBBC05', '#4285F4', '#34A853', '#EA4335'];
+        const text = 'PRANKED AGAIN';
+        let colorIndex = 0;
+
         logo.style.letterSpacing = '1px';
-        logo.innerText = 'PRANKED AGAIN';
+        logo.innerHTML = text.split('').map(char => {
+          if (char === ' ') return ' ';
+          const color = colors[colorIndex % colors.length];
+          colorIndex++;
+          return `<span style="color:${color}">${char}</span>`;
+        }).join('');
 
         const input = document.getElementById('fake-input');
-        input.value = 'you really fell for it twice 💀';
+        input.value = 'you dumb asf bru';
 
         new Audio('../boom.mp3').play().catch(() => {});
       }
