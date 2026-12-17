@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: #121212;
+        color: #ffffff;
+        text-align: center;
+        padding: 20px;
+      }
+      a {
+        font-size: 22px;
+        font-weight: bold;
+        color: #ff5e5b;
+        text-decoration: underline;
+        cursor: pointer;
+        margin-bottom: 16px;
+      }
+      a.skip {
+        font-size: 15px;
+        font-weight: normal;
+        color: #888888;
+      }
+      #status {
+        font-size: 22px;
+        font-family: monospace;
+        color: #00ff66;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div id="box">
+      <a href="#" onclick="startCountdown('Thanks but I was joking, redirecting in '); return false;">Support me on Ko-fi ☕</a><br>
+      <a href="#" class="skip" onclick="startCountdown('Rude... redirecting in '); return false;">Skip</a>
+    </div>
+
+    <script>
+      let clicked = false;
+
+      function startCountdown(message) {
+        if (clicked) return;
+        clicked = true;
+
+        let seconds = 3;
+        const box = document.getElementById('box');
+        box.innerHTML = `<p id="status">${message}${seconds}...</p>`;
+
+        const timer = setInterval(() => {
+          seconds--;
+          if (seconds > 0) {
+            document.getElementById('status').innerText = `${message}${seconds}...`;
+          } else {
+            clearInterval(timer);
+            window.location.replace("https://google.com");
+          }
+        }, 1000);
+      }
+    </script>
+
+  </body>
+</html>
