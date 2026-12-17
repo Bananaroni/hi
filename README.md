@@ -7,6 +7,7 @@
     document.getElementById('clickSfx').play();
     let b=document.getElementById('delayedSfx');
     b.play();b.pause();b.currentTime=0;
+    document.getElementById('box').innerHTML='';
     setTimeout(()=>{
       b.play();
       document.getElementById('box').innerHTML='<h1>Chicken butt</h1>';
